@@ -103,18 +103,12 @@ python evaluation/run_eval.py --delay 1.5 --no-resume
 
 ---
 
-## ☁️ Streamlit Community Cloud Deploy Rehberi
+## ☁️ Canlı Dağıtım (Streamlit Community Cloud)
 
-1. Projeyi GitHub reposuna push edin (`.env` ve kişisel çalışma notları `.gitignore` ile otomatik hariç tutulur).
-2. [share.streamlit.io](https://share.streamlit.io/) üzerinden **New app** seçin ve GitHub reponuzu bağlayın:
-   - **Main file path:** `app.py`
-   - **Python version:** `3.12`
-3. *(İsteğe bağlı — Canlı Modu varsayılan açmak için)* **Advanced settings → Secrets** alanına şunu ekleyin:
-   ```toml
-   GEMINI_API_KEY = "AIza..."
-   ```
-   *(Secrets boş bırakılırsa uygulama otomatik olarak API anahtarsız **Cached Demo** modunda hatasız açılır.)*
-4. Canlı uygulama bağlantısı: https://studyguard-ai.streamlit.app/
+Uygulama **Streamlit Community Cloud** üzerinde yayınlanmıştır: https://studyguard-ai.streamlit.app/
+
+- API anahtarı öncelik sırası `Kullanıcı Arayüzü Girişi > st.secrets > .env` olacak şekilde yapılandırılmıştır.
+- `st.secrets` üzerinde API anahtarı tanımlı olmasa dahi uygulama otomatik olarak **Örnek Senaryolar (Cached Demo)** modunda çalışır.
 
 ---
 
