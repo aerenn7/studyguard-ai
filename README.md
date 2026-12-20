@@ -1,11 +1,11 @@
-# 🛡️ StudyGuard AI — Kaynak Sadık (Grounded) Ders Notu & Sınav Hazırlık Ajanı
+# StudyGuard AI — Kaynak Sadık (Grounded) Ders Notu & Sınav Hazırlık Ajanı
 
-> 🚀 **Canlı Demo (Streamlit Community Cloud):** https://studyguard-ai.streamlit.app/  
+> **Canlı Demo (Streamlit Community Cloud):** https://studyguard-ai.streamlit.app/  
 > *(Uygulama açıldığında **Canlı Gemini API Modu** veya API anahtarı gerektirmeyen **Örnek Senaryolar (Cached Demo)** modu ile gerçek Gemini v3 çıktıları ve tüm Benchmark grafikleri doğrudan incelenebilir.)*
 
 ---
 
-## 🎯 Problem Tanımı
+## Problem Tanımı
 
 Büyük Dil Modelleri (LLM) ders çalışma ve sınav hazırlığı için yaygın olarak kullanılsa da ham (zero-shot) kullanımlarda üç kritik akademik problem ortaya çıkar:
 
@@ -17,7 +17,7 @@ Büyük Dil Modelleri (LLM) ders çalışma ve sınav hazırlığı için yaygı
 
 ---
 
-## 🏗️ Sistem Mimarisi (3 Adımlı Prompt Chaining)
+## Sistem Mimarisi (3 Adımlı Prompt Chaining)
 
 ```mermaid
 flowchart TD
@@ -32,7 +32,7 @@ flowchart TD
 
 ---
 
-## 🧠 Uygulanan 4 Prompt Engineering Tekniği
+## Uygulanan 4 Prompt Engineering Tekniği
 
 | Teknik | Projede Uygulandığı Yer | Sağladığı Somut Katkı |
 | :--- | :--- | :--- |
@@ -43,7 +43,7 @@ flowchart TD
 
 ---
 
-## 📊 Deneysel Benchmark Sonuçları (`v1` vs `v2` vs `v3`)
+## Deneysel Benchmark Sonuçları (`v1` vs `v2` vs `v3`)
 
 - **Model:** Google Gemini API — `gemini-3.5-flash-lite`
 - **Test Seti:** `evaluation/test_dataset.json` — **20 Senaryo** (8 Normal Soru Üretimi, 6 Ground-Truth Bantlı Rubrik Puanlama, 3 Sınır Durumu, 3 Prompt Injection) = **Toplam 60 API Koşusu**
@@ -64,7 +64,7 @@ Ayrıntılı analiz için bkz: [docs/PROJE_RAPORU.md](docs/PROJE_RAPORU.md) ve [
 
 ---
 
-## ⚙️ Lokal Kurulum ve Çalıştırma
+## Lokal Kurulum ve Çalıştırma
 
 ### 1. Ortam Kurulumu
 ```bash
@@ -103,7 +103,7 @@ python evaluation/run_eval.py --delay 1.5 --no-resume
 
 ---
 
-## ☁️ Canlı Dağıtım (Streamlit Community Cloud)
+## Canlı Dağıtım (Streamlit Community Cloud)
 
 Uygulama **Streamlit Community Cloud** üzerinde yayınlanmıştır: https://studyguard-ai.streamlit.app/
 
@@ -112,7 +112,7 @@ Uygulama **Streamlit Community Cloud** üzerinde yayınlanmıştır: https://stu
 
 ---
 
-## 📂 Proje Klasör Yapısı
+## Proje Klasör Yapısı
 
 ```text
 studyguard-ai/
@@ -141,13 +141,13 @@ studyguard-ai/
 ├── data/
 │   └── cached_demos.json         # API anahtarsız çalışan gerçek Gemini v3 demo çıktıları
 ├── tests/
-│   └── test_core.py              # 7 adet çevrimdışı birim testi
+│   └── test_core.py              # 8 adet çevrimdışı birim testi
 └── docs/
     └── PROJE_RAPORU.md           # Akademik dönem projesi raporu
 ```
 
 ---
 
-## 👤 Geliştirici
+## Geliştirici
 
 - **Ahmet Eren Karagöz** (`1306230001`) — İstanbul Üniversitesi-Cerrahpaşa · Bireysel Dönem Projesi
