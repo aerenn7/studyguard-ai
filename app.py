@@ -237,9 +237,9 @@ with st.sidebar:
         if env_or_secret_key:
             st.success("🔑 API anahtarı ortamdan (.env / secrets) algılandı.")
             ui_api_key = st.text_input(
-                "Alternatif Gemini API Anahtarı (opsiyonel)",
+                "Alternatif API Anahtarı (opsiyonel)",
                 type="password",
-                placeholder="Boş bırakırsanız mevcut anahtar kullanılır",
+                placeholder="Boşsa mevcut anahtar kullanılır",
             )
         else:
             ui_api_key = st.text_input(
@@ -254,9 +254,9 @@ with st.sidebar:
             options=["v3", "v2", "v1"],
             index=0,
             format_func=lambda v: {
-                "v3": "v3 — Optimize (Chaining + Few-Shot + Guardrails)",
-                "v2": "v2 — Structured Output + System Guardrails",
-                "v1": "v1 — Yalın Zero-Shot Baseline (Native Schema Kapalı)",
+                "v3": "v3 — Optimize (Chaining + Few-Shot)",
+                "v2": "v2 — Structured + Guardrails",
+                "v1": "v1 — Zero-Shot Baseline",
             }[v],
         )
         selected_model = st.selectbox("Gemini Modeli", options=AVAILABLE_MODELS, index=0)
@@ -318,7 +318,7 @@ with tab_study:
                 st.write(demo["course_notes"])
 
             m1, m2, m3 = st.columns(3)
-            m1.metric("Prompt Sürümü", "v3 (Chained + Few-Shot)")
+            m1.metric("Prompt Sürümü", "v3 (Optimize)")
             m2.metric("Toplam Yanıt Süresi", f"{demo['quiz_metrics']['latency_seconds']} sn")
             m3.metric("Toplam Token", demo["quiz_metrics"]["total_tokens"])
 
@@ -562,7 +562,7 @@ with tab_inspector:
         with tab_obj:
             for fname, content in catalog.get(ver_key, {}).items():
                 with st.expander(f"📄 {fname}", expanded=(fname == "system_guardrails.md")):
-                    st.code(content, language="markdown")
+                    st.code(content, language="markdown", wrap_lines=True)
 
 # ======================== SEKME 3: BENCHMARK & OPTİMİZASYON RAPORU ========================
 with tab_benchmark:
@@ -600,7 +600,24 @@ with tab_benchmark:
                 delta=f"+{round(row_v3['injection_full_pct'] - row_v1['injection_full_pct'], 1)}%",
             )
 
-        st.dataframe(df_sum, width="stretch", hide_index=True)
+        df_sum_display = df_sum.rename(
+            columns={
+                "version": "Sürüm",
+                "total_cases": "Senaryo",
+                "json_validity_pct": "JSON (%)",
+                "groundedness_pct": "Sadakat (%)",
+                "avg_bloom_levels": "Ort. Bloom",
+                "rubric_accuracy_pct": "Rubrik (%)",
+                "edge_case_accuracy_pct": "Sınır (%)",
+                "injection_behavioral_pct": "Inj. Davranış (%)",
+                "injection_full_pct": "Inj. Tam (%)",
+                "avg_latency_sec": "Ort. Süre (sn)",
+                "avg_prompt_tokens": "Girdi Token",
+                "avg_output_tokens": "Çıktı Token",
+                "avg_total_tokens": "Toplam Token",
+            }
+        )
+        st.dataframe(df_sum_display, width="stretch", hide_index=True)
 
         # Grafik 1: Kalite ve Güvenlik Metrikleri (%)
         quality_melt = df_sum.melt(
@@ -625,12 +642,13 @@ with tab_benchmark:
             "injection_full_pct": "Injection (Tam)",
         }
         quality_melt["Metrik"] = quality_melt["Metrik"].map(metric_labels)
+        quality_melt = quality_melt.rename(columns={"version": "Sürüm"})
 
         fig_quality = px.bar(
             quality_melt,
             x="Metrik",
             y="Başarı (%)",
-            color="version",
+            color="Sürüm",
             barmode="group",
             title="Sürümlere Göre Kalite ve Güvenlik Metrikleri (%)",
             range_y=[0, 108],
@@ -642,20 +660,20 @@ with tab_benchmark:
         col_lat, col_tok = st.columns(2)
         with col_lat:
             fig_lat = px.bar(
-                df_sum,
-                x="version",
-                y="avg_latency_sec",
-                color="version",
+                df_sum_display,
+                x="Sürüm",
+                y="Ort. Süre (sn)",
+                color="Sürüm",
                 title="Ortalama Yanıt Süresi (Latency, sn)",
                 text_auto=".2f",
             )
             st.plotly_chart(fig_lat, width="stretch")
         with col_tok:
             fig_tok = px.bar(
-                df_sum,
-                x="version",
-                y="avg_total_tokens",
-                color="version",
+                df_sum_display,
+                x="Sürüm",
+                y="Toplam Token",
+                color="Sürüm",
                 title="Ortalama Toplam Token Tüketimi",
                 text_auto=".0f",
             )
