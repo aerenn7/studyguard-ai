@@ -1,6 +1,6 @@
 # StudyGuard AI — Dönem Projesi Raporu
 
-**Proje Adı:** StudyGuard AI — Kaynak Sadık (Grounded) Ders Notu & Sınav Hazırlık Ajanı  
+**Proje Adı:** StudyGuard AI — Kaynağa Dayalı Sınav Hazırlık ve Değerlendirme Asistanı  
 **Öğrenci:** Ahmet Eren Karagöz (`1306230001`)  
 **Tematik Alan:** Eğitim / Akademik Araştırma  
 **Proje Türü:** Bireysel Dönem Projesi  

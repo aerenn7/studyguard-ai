@@ -1,4 +1,4 @@
-# StudyGuard AI — Kaynak Sadık (Grounded) Ders Notu & Sınav Hazırlık Ajanı
+# StudyGuard AI — Kaynağa Dayalı Sınav Hazırlık ve Değerlendirme Asistanı
 
 > **Canlı Demo (Streamlit Community Cloud):** https://studyguard-ai.streamlit.app/  
 > *(Uygulama açıldığında **Canlı Gemini API Modu** veya API anahtarı gerektirmeyen **Örnek Senaryolar (Cached Demo)** modu ile gerçek Gemini v3 çıktıları ve tüm Benchmark grafikleri doğrudan incelenebilir.)*

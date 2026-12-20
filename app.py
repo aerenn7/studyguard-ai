@@ -1,4 +1,4 @@
-"""StudyGuard AI — Kaynak Sadık (Grounded) Ders Notu & Sınav Hazırlık Ajanı (Streamlit UI)."""
+"""StudyGuard AI — Kaynağa Dayalı Sınav Hazırlık ve Değerlendirme Asistanı (Streamlit UI)."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from src.prompt_loader import list_all_prompts
 from src.schemas import AnswerGradingOutput, QuizGenerationOutput
 
 st.set_page_config(
-    page_title="StudyGuard AI — Kaynak Sadık Sınav Hazırlık Ajanı",
+    page_title="StudyGuard AI — Kaynağa Dayalı Sınav Hazırlık ve Değerlendirme Asistanı",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -216,7 +216,7 @@ def render_grading_result(
 # ======================== SIDEBAR ========================
 with st.sidebar:
     st.title("🛡️ StudyGuard AI")
-    st.caption("Kaynak Sadık Ders Notu & Sınav Hazırlık Ajanı")
+    st.caption("Kaynağa Dayalı Sınav Hazırlık ve Değerlendirme Asistanı")
     st.divider()
 
     env_or_secret_key = get_api_key()
@@ -279,7 +279,7 @@ with st.sidebar:
     st.caption("İÜC Dönem Projesi · Prompt Engineering & LLM")
 
 # ======================== ANA BAŞLIK & SEKMELER ========================
-st.title("🛡️ StudyGuard AI — Kaynak Sadık Ders Notu & Sınav Hazırlık Ajanı")
+st.title("🛡️ StudyGuard AI — Kaynağa Dayalı Sınav Hazırlık ve Değerlendirme Asistanı")
 st.caption(
     "Role Prompting + Guardrails · Structured Output (Pydantic) · Few-Shot Kalibrasyon · 3 Adımlı Prompt Chaining"
 )
