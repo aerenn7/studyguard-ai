@@ -415,7 +415,7 @@
         "item_id": 1,
         "quote": "Yığın (Stack), elemanların Son Giren İlk Çıkar (LIFO - Last In First Out) prensibiyle yönetildiği doğrusal bir veri yapısıdır. Kuyruk (Queue) ise İlk Giren İlk Çıkar (FIFO - First In First Out) prensibiyle çalışır; ekleme işlemi arka uçtan (enqueue), çıkarma işlemi ön uçtan (dequeue) yapılır.",
         "verified": true,
-        "similarity": 0.96
+        "similarity": 1.0
       }
     ],
     "quiz_metrics": {

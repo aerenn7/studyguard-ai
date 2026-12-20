@@ -28,6 +28,49 @@ def _normalize_text(text: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
+def _verify_single_segment(
+    segment: str,
+    norm_source: str,
+    source_sentences: list[str],
+    source_words: list[str],
+    similarity_threshold: float,
+) -> tuple[bool, float]:
+    """Tek bir cümle veya ifadenin kaynak metinde geçip geçmediğini doğrular."""
+    norm_seg = _normalize_text(segment)
+    if len(norm_seg) < 10 or not norm_source:
+        return False, 0.0
+
+    # 1. Doğrudan alt dize eşleşmesi (en güçlü kanıt)
+    if norm_seg in norm_source:
+        return True, 1.0
+
+    # 2. Kaynak cümle içi alt dize ve benzerlik kontrolü
+    # NOT: Yalnızca `norm_seg in norm_sent` kabul edilir; `norm_sent in norm_seg`
+    # gerçek cümle + uydurma metin birleşimini yanlış pozitif yapabileceği için yasaktır.
+    best_ratio = 0.0
+    for norm_sent in source_sentences:
+        if norm_seg in norm_sent:
+            return True, 0.96
+        ratio = SequenceMatcher(None, norm_seg, norm_sent).ratio()
+        if ratio > best_ratio:
+            best_ratio = ratio
+
+    # 3. Kayan kelime penceresi (cümle sınırlarını aşan kısa ifadeler için)
+    seg_words = norm_seg.split()
+    win_len = len(seg_words)
+    if 3 <= win_len <= len(source_words):
+        for i in range(0, len(source_words) - win_len + 1):
+            window = " ".join(source_words[i : i + win_len])
+            ratio = SequenceMatcher(None, norm_seg, window).ratio()
+            if ratio > best_ratio:
+                best_ratio = ratio
+            if best_ratio >= 0.95:
+                break
+
+    best_ratio = round(best_ratio, 3)
+    return best_ratio >= similarity_threshold, best_ratio
+
+
 def verify_quote_in_source(
     quote: str,
     source_text: str,
@@ -40,38 +83,45 @@ def verify_quote_in_source(
     if len(norm_quote) < 10 or not norm_source:
         return False, 0.0
 
-    # 1. Doğrudan alt dize eşleşmesi (en güçlü kanıt)
+    # Doğrudan tam alt dize eşleşmesi
     if norm_quote in norm_source:
         return True, 1.0
 
-    # 2. Cümle ve kayan pencere bazlı yüksek benzerlik kontrolü (küçük noktalama/kırpma farkları için)
-    best_ratio = 0.0
-    sentences = [s.strip() for s in re.split(r"[.!?\n;]+", source_text) if len(s.strip()) >= 10]
-    for sentence in sentences:
-        norm_sent = _normalize_text(sentence)
-        if not norm_sent:
-            continue
-        if norm_quote in norm_sent or norm_sent in norm_quote:
-            return True, 0.96
-        ratio = SequenceMatcher(None, norm_quote, norm_sent).ratio()
-        if ratio > best_ratio:
-            best_ratio = ratio
+    source_sentences = [
+        _normalize_text(s)
+        for s in re.split(r"[.!?\n;]+", source_text)
+        if len(_normalize_text(s)) >= 10
+    ]
+    source_words = norm_source.split()
 
-    # Kayan kelime penceresi (alıntı iki cümleyi kapsıyorsa)
-    q_words = norm_quote.split()
-    s_words = norm_source.split()
-    win_len = len(q_words)
-    if 3 <= win_len <= len(s_words):
-        for i in range(0, len(s_words) - win_len + 1):
-            window = " ".join(s_words[i : i + win_len])
-            ratio = SequenceMatcher(None, norm_quote, window).ratio()
-            if ratio > best_ratio:
-                best_ratio = ratio
-            if best_ratio >= 0.95:
-                break
+    # Çok cümleli alıntılarda TÜM alt cümleler kaynakta doğrulanmalıdır
+    sub_sentences = [
+        s.strip()
+        for s in re.split(r"[.!?\n;]+", quote or "")
+        if len(_normalize_text(s)) >= 10
+    ]
+    if len(sub_sentences) >= 2:
+        seg_results = [
+            _verify_single_segment(
+                segment=sub,
+                norm_source=norm_source,
+                source_sentences=source_sentences,
+                source_words=source_words,
+                similarity_threshold=similarity_threshold,
+            )
+            for sub in sub_sentences
+        ]
+        all_verified = all(ok for ok, _ in seg_results)
+        min_sim = round(min(sim for _, sim in seg_results), 3)
+        return all_verified, min_sim
 
-    best_ratio = round(best_ratio, 3)
-    return best_ratio >= similarity_threshold, best_ratio
+    return _verify_single_segment(
+        segment=quote or "",
+        norm_source=norm_source,
+        source_sentences=source_sentences,
+        source_words=source_words,
+        similarity_threshold=similarity_threshold,
+    )
 
 
 def verify_quiz_quotes(

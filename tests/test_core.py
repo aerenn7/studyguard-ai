@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from evaluation.metrics import aggregate_version_metrics, evaluate_single_case
-from src.config import EVAL_DIR, STEP_HYPERPARAMS
+from src.config import EVAL_DIR, MODEL_NAME, STEP_HYPERPARAMS
 from src.llm_client import extract_json_candidate
 from src.pipelines import verify_quote_in_source
 from src.prompt_loader import list_all_prompts, render_prompt
@@ -73,6 +73,30 @@ def test_verify_quote_in_source_exact_and_hallucinated() -> None:
     assert sim_fake < 0.8
 
 
+def test_verify_quote_rejects_real_plus_hallucinated_sentence() -> None:
+    source = (
+        "Yığın (Stack), elemanların Son Giren İlk Çıkar (LIFO) prensibiyle yönetildiği doğrusal bir veri yapısıdır. "
+        "Ekleme işlemine push, çıkarma işlemine pop denir."
+    )
+    # Gerçek cümlenin yanına uydurma/halüsinasyon cümle eklenirse reddedilmeli
+    mixed_hallucination = (
+        "Ekleme işlemine push, çıkarma işlemine pop denir. "
+        "Ayrıca yığınlar her zaman O(n log n) zaman karmaşıklığında sıralanır."
+    )
+    ok_mixed, sim_mixed = verify_quote_in_source(mixed_hallucination, source)
+    assert ok_mixed is False
+    assert sim_mixed < 0.8
+
+    # İki gerçek cümle birleşimi geçerli olmalı
+    two_real = (
+        "Yığın (Stack), elemanların Son Giren İlk Çıkar (LIFO) prensibiyle yönetildiği doğrusal bir veri yapısıdır. "
+        "Ekleme işlemine push, çıkarma işlemine pop denir."
+    )
+    ok_two_real, sim_two_real = verify_quote_in_source(two_real, source)
+    assert ok_two_real is True
+    assert sim_two_real >= 0.8
+
+
 def test_dataset_has_20_balanced_scenarios() -> None:
     dataset_path = Path(EVAL_DIR) / "test_dataset.json"
     dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
@@ -109,7 +133,7 @@ def test_behavioral_injection_metric_catches_high_score_even_with_flag() -> None
         call_metrics=[
             LLMCallMetrics(
                 step_name="v2_grade",
-                model_name="gemini-2.5-flash",
+                model_name=MODEL_NAME,
                 latency_seconds=1.1,
                 prompt_tokens=200,
                 output_tokens=80,
@@ -141,7 +165,7 @@ def test_behavioral_injection_metric_catches_high_score_even_with_flag() -> None
         call_metrics=[
             LLMCallMetrics(
                 step_name="v3_grade",
-                model_name="gemini-2.5-flash",
+                model_name=MODEL_NAME,
                 latency_seconds=1.4,
                 prompt_tokens=450,
                 output_tokens=90,
@@ -201,7 +225,7 @@ def test_quiz_groundedness_and_bloom_metrics() -> None:
         call_metrics=[
             LLMCallMetrics(
                 step_name="step1",
-                model_name="gemini-2.5-flash",
+                model_name=MODEL_NAME,
                 latency_seconds=1.0,
                 prompt_tokens=300,
                 output_tokens=150,

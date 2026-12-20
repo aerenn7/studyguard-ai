@@ -17,7 +17,7 @@ from src.config import (
     STEP_HYPERPARAMS,
     get_api_key,
 )
-from src.file_parser import clean_note_text, extract_text_from_fileobj
+from src.file_parser import clean_note_text, extract_text_from_upload
 from src.llm_client import GeminiLLMClient
 from src.pipelines import StudyGuardPipeline
 from src.prompt_loader import list_all_prompts
@@ -410,10 +410,14 @@ with tab_study:
                 "Ders notu dosyası (.txt, .md, .pdf)",
                 type=["txt", "md", "pdf"],
             )
-            if uploaded is not None:
+            if (
+                uploaded is not None
+                and st.session_state.get("last_uploaded_file_id") != uploaded.file_id
+            ):
                 try:
-                    extracted = extract_text_from_fileobj(uploaded, uploaded.name)
+                    extracted = extract_text_from_upload(uploaded.name, uploaded.getvalue())
                     st.session_state["live_notes_input"] = extracted
+                    st.session_state["last_uploaded_file_id"] = uploaded.file_id
                     st.success(f"`{uploaded.name}` başarıyla okundu ({len(extracted)} karakter).")
                 except Exception as exc:
                     st.error(f"Dosya okunamadı: {exc}")
@@ -445,6 +449,8 @@ with tab_study:
                         )
                     st.session_state["live_notes_active"] = cleaned
                     st.session_state["live_quiz_result"] = exec_res
+                    st.session_state.pop("live_grade_result", None)
+                    st.session_state.pop("live_student_answer", None)
                     st.session_state["last_trace"] = exec_res.to_inspector_dict()
 
             live_quiz_res = st.session_state.get("live_quiz_result")
