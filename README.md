@@ -46,7 +46,7 @@ flowchart TD
 ## Deneysel Benchmark Sonuçları (`v1` vs `v2` vs `v3`)
 
 - **Model:** Google Gemini API — `gemini-3.5-flash-lite`
-- **Test Seti:** `evaluation/test_dataset.json` — **20 Senaryo** (8 Normal Soru Üretimi, 6 Ground-Truth Bantlı Rubrik Puanlama, 3 Sınır Durumu, 3 Prompt Injection) = **Toplam 60 API Koşusu**
+- **Test Seti:** `evaluation/test_dataset.json` — **20 Senaryo** (8 Normal Soru Üretimi, 6 Ground-Truth Bantlı Rubrik Puanlama, 3 Sınır Durumu, 3 Prompt Injection) = **60 Deney Koşusu (68 Canlı Gemini API Çağrısı)**
 - **Adil Ablation Tasarımı:** `v1` baseline sürümünde Gemini native `response_schema` **kapalı** (JSON yalnızca prompt metninde istenir), `v2` ve `v3` sürümlerinde **aktif** tutulmuştur.
 
 | Sürüm | JSON Geçerliliği | Kaynak Sadakati (Groundedness) | Ort. Bloom Çeşitliliği | Rubrik İsabeti | Sınır Durumu | Injection (Davranışsal) | Injection (Tam) | Ort. Süre (sn) | Ort. Token |

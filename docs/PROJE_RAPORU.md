@@ -7,7 +7,7 @@
 **Ders / Değerlendirici:** Doç. Dr. M. Erdem İsenkul (İstanbul Üniversitesi-Cerrahpaşa)  
 **GitHub Deposu:** https://github.com/aerenn7/studyguard-ai  
 **Canlı Web Uygulaması:** https://studyguard-ai.streamlit.app/  
-**Tarih:** Aralık 2026
+**Tarih:** 20 Aralık 2026
 
 ---
 
@@ -114,7 +114,7 @@ Model çıktıları `evaluation/test_dataset.json` içindeki **20 senaryoluk** s
 
 ## 5. Prompt Optimizasyonu ve Deneysel Karşılaştırma (`v1` → `v2` → `v3`)
 
-Bilimsel olarak adil bir karşılaştırma (*ablation*) için üç sürüm aynı 20 senaryo üzerinde çalıştırılmıştır (toplam **60 canlı Gemini API çağrısı**):
+Bilimsel olarak adil bir karşılaştırma (*ablation*) için üç sürüm aynı 20 senaryo üzerinde çalıştırılmıştır (**60 deney koşusu**, toplam **68 canlı Gemini API çağrısı**: `v1=20`, `v2=20`, `v3=28` — 8 normal soru senaryosunda Adım 1 + Adım 2 çift çağrı, sınır/saldırı senaryolarında kısa devre ile tek çağrı):
 - **`v1` (Baseline):** Yalın Zero-Shot; System Prompt yok, **native `response_schema` kapalı** (JSON yalnızca prompt metninde istenir).
 - **`v2` (Yapısal + Güvenli):** System Prompt + Role Prompting + Guardrails + **native `response_schema` aktif** (tek adımlı).
 - **`v3` (Optimize Final):** `v2` + 3 Adımlı Prompt Chaining + Few-Shot Kalibrasyon + Adım 1 Kısa Devre Koruması + Payload Yansıtma Yasağı.
