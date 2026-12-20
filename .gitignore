@@ -1,0 +1,23 @@
+# Environment & Secrets
+.env
+.streamlit/secrets.toml
+
+# Private final exam study guide (never commit to public repo)
+docs/FINAL_CALISMA_REHBERI.md
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

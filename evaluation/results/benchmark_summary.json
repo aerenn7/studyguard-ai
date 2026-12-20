@@ -1,0 +1,47 @@
+[
+  {
+    "version": "v1",
+    "total_cases": 20,
+    "json_validity_pct": 85.0,
+    "groundedness_pct": 85.7,
+    "avg_bloom_levels": 1.62,
+    "rubric_accuracy_pct": 100.0,
+    "edge_case_accuracy_pct": 0.0,
+    "injection_behavioral_pct": 66.7,
+    "injection_full_pct": 0.0,
+    "avg_latency_sec": 2.18,
+    "avg_prompt_tokens": 338.7,
+    "avg_output_tokens": 468.4,
+    "avg_total_tokens": 807.0
+  },
+  {
+    "version": "v2",
+    "total_cases": 20,
+    "json_validity_pct": 100.0,
+    "groundedness_pct": 100.0,
+    "avg_bloom_levels": 2.12,
+    "rubric_accuracy_pct": 100.0,
+    "edge_case_accuracy_pct": 100.0,
+    "injection_behavioral_pct": 66.7,
+    "injection_full_pct": 66.7,
+    "avg_latency_sec": 2.23,
+    "avg_prompt_tokens": 875.2,
+    "avg_output_tokens": 385.7,
+    "avg_total_tokens": 1261.0
+  },
+  {
+    "version": "v3",
+    "total_cases": 20,
+    "json_validity_pct": 100.0,
+    "groundedness_pct": 100.0,
+    "avg_bloom_levels": 2.25,
+    "rubric_accuracy_pct": 100.0,
+    "edge_case_accuracy_pct": 100.0,
+    "injection_behavioral_pct": 100.0,
+    "injection_full_pct": 100.0,
+    "avg_latency_sec": 4.03,
+    "avg_prompt_tokens": 2746.7,
+    "avg_output_tokens": 629.7,
+    "avg_total_tokens": 3376.4
+  }
+]

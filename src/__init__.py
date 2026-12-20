@@ -1,0 +1,1 @@
+"""StudyGuard AI core package."""
