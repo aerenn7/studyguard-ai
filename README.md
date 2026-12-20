@@ -1,7 +1,7 @@
 # 🛡️ StudyGuard AI — Kaynak Sadık (Grounded) Ders Notu & Sınav Hazırlık Ajanı
 
-> 🚀 **Canlı Demo (Streamlit Community Cloud):** `[DEPLOY_SONRASI_CANLI_LINK_BURAYA_EKLENECEK]`  
-> *(API anahtarı gerektirmez — uygulama açıldığında **Örnek Senaryolar (Cached Demo)** modu ile gerçek Gemini v3 çıktıları ve tüm Benchmark grafikleri doğrudan incelenebilir; dilerseniz yan menüden kendi Gemini API anahtarınızı girerek Canlı Modu kullanabilirsiniz.)*
+> 🚀 **Canlı Demo (Streamlit Community Cloud):** https://studyguard-ai.streamlit.app/  
+> *(Uygulama açıldığında **Canlı Gemini API Modu** veya API anahtarı gerektirmeyen **Örnek Senaryolar (Cached Demo)** modu ile gerçek Gemini v3 çıktıları ve tüm Benchmark grafikleri doğrudan incelenebilir.)*
 
 ---
 
@@ -114,7 +114,7 @@ python evaluation/run_eval.py --delay 1.5 --no-resume
    GEMINI_API_KEY = "AIza..."
    ```
    *(Secrets boş bırakılırsa uygulama otomatik olarak API anahtarsız **Cached Demo** modunda hatasız açılır.)*
-4. Deploy tamamlandıktan sonra oluşan `https://...streamlit.app` bağlantısını bu `README.md` dosyasının en üstündeki canlı demo satırına yapıştırın.
+4. Canlı uygulama bağlantısı: https://studyguard-ai.streamlit.app/
 
 ---
 

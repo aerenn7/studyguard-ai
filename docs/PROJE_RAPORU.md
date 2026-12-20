@@ -6,6 +6,7 @@
 **Proje Türü:** Bireysel Dönem Projesi  
 **Ders / Değerlendirici:** Doç. Dr. M. Erdem İsenkul (İstanbul Üniversitesi-Cerrahpaşa)  
 **GitHub Deposu:** https://github.com/aerenn7/studyguard-ai  
+**Canlı Web Uygulaması:** https://studyguard-ai.streamlit.app/  
 **Tarih:** Aralık 2026
 
 ---
